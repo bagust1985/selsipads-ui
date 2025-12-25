@@ -1,0 +1,113 @@
+[
+    {
+        "id": "user-001",
+        "walletAddress": "0x1234567890abcdef1234567890abcdef12345678",
+        "walletType": "evm",
+        "sessionState": "authenticated",
+        "connectedAt": "2025-12-25T08:00:00Z",
+        "participations": [
+            {
+                "projectId": "presale-001",
+                "projectType": "presale",
+                "contributed": "2.5",
+                "claimable": "0",
+                "claimed": "0"
+            },
+            {
+                "projectId": "fairlaunch-001",
+                "projectType": "fairlaunch",
+                "contributed": "5.0",
+                "claimable": "0",
+                "claimed": "0"
+            },
+            {
+                "projectId": "presale-003",
+                "projectType": "presale",
+                "contributed": "5.0",
+                "claimable": "250000",
+                "claimed": "0"
+            }
+        ],
+        "totalContributed": "12.5",
+        "totalClaimable": "250000",
+        "totalClaimed": "0",
+        "createdAt": "2025-12-20T00:00:00Z",
+        "lastActive": "2025-12-25T12:00:00Z"
+    },
+    {
+        "id": "user-002",
+        "walletAddress": "SoL1234567890abcdefghijklmnopqrstuvwxyz",
+        "walletType": "solana",
+        "sessionState": "authenticated",
+        "connectedAt": "2025-12-25T09:30:00Z",
+        "participations": [
+            {
+                "projectId": "presale-005-sol",
+                "projectType": "presale",
+                "contributed": "10",
+                "claimable": "0",
+                "claimed": "0"
+            },
+            {
+                "projectId": "fairlaunch-005-sol",
+                "projectType": "fairlaunch",
+                "contributed": "25",
+                "claimable": "0",
+                "claimed": "0"
+            }
+        ],
+        "totalContributed": "35",
+        "totalClaimable": "0",
+        "totalClaimed": "0",
+        "createdAt": "2025-12-23T00:00:00Z",
+        "lastActive": "2025-12-25T11:30:00Z"
+    },
+    {
+        "id": "user-003-guest",
+        "walletAddress": null,
+        "walletType": null,
+        "sessionState": "guest",
+        "connectedAt": null,
+        "participations": [],
+        "totalContributed": "0",
+        "totalClaimable": "0",
+        "totalClaimed": "0",
+        "createdAt": "2025-12-25T12:00:00Z",
+        "lastActive": "2025-12-25T12:00:00Z"
+    },
+    {
+        "id": "user-004-connected",
+        "walletAddress": "0x9999888877776666555544443333222211110000",
+        "walletType": "evm",
+        "sessionState": "wallet_connected",
+        "connectedAt": "2025-12-25T11:45:00Z",
+        "participations": [],
+        "totalContributed": "0",
+        "totalClaimable": "0",
+        "totalClaimed": "0",
+        "createdAt": "2025-12-25T11:45:00Z",
+        "lastActive": "2025-12-25T11:45:00Z"
+    },
+    {
+        "id": "user-005-restricted",
+        "walletAddress": "0xaaaaaaaaaaaabbbbbbbbbbbbccccccccccccdddd",
+        "walletType": "evm",
+        "sessionState": "restricted",
+        "connectedAt": "2025-12-25T10:00:00Z",
+        "restrictionReason": "Suspicious activity detected",
+        "participations": [
+            {
+                "projectId": "presale-001",
+                "projectType": "presale",
+                "contributed": "1.0",
+                "claimable": "0",
+                "claimed": "0"
+            }
+        ],
+        "totalContributed": "1.0",
+        "totalClaimable": "0",
+        "totalClaimed": "0",
+        "createdAt": "2025-12-24T00:00:00Z",
+        "lastActive": "2025-12-25T10:00:00Z"
+    }
+]

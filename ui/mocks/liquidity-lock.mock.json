@@ -1,0 +1,112 @@
+[
+    {
+        "id": "lock-001",
+        "state": "active",
+        "config": {
+            "tokenAddress": "0xaaaa1111bbbb2222cccc3333dddd4444eeee5555",
+            "tokenSymbol": "DFT",
+            "lpTokenAddress": "0x1111aaaa2222bbbb3333cccc4444dddd5555eeee",
+            "lpTokenSymbol": "DFT-ETH LP",
+            "amount": "1000000",
+            "lockDuration": 365,
+            "unlockTime": "2026-12-25T00:00:00Z",
+            "owner": "0x1234567890abcdef1234567890abcdef12345678",
+            "chain": "ethereum"
+        },
+        "isUnlockable": false,
+        "createdAt": "2025-12-25T00:00:00Z",
+        "updatedAt": "2025-12-25T00:00:00Z"
+    },
+    {
+        "id": "lock-002",
+        "state": "active",
+        "config": {
+            "tokenAddress": "0xbbbb2222cccc3333dddd4444eeee5555ffff6666",
+            "tokenSymbol": "COMM",
+            "lpTokenAddress": "0x2222bbbb3333cccc4444dddd5555eeee6666ffff",
+            "lpTokenSymbol": "COMM-BNB LP",
+            "amount": "500000",
+            "lockDuration": 730,
+            "unlockTime": "2027-12-25T00:00:00Z",
+            "owner": "0x9999888877776666555544443333222211110000",
+            "chain": "bsc"
+        },
+        "isUnlockable": false,
+        "createdAt": "2025-12-25T00:00:00Z",
+        "updatedAt": "2025-12-25T00:00:00Z"
+    },
+    {
+        "id": "lock-003",
+        "state": "ended",
+        "config": {
+            "tokenAddress": "0xcccc3333dddd4444eeee5555ffff6666aaaa7777",
+            "tokenSymbol": "META",
+            "lpTokenAddress": "0x3333cccc4444dddd5555eeee6666ffff7777aaaa",
+            "lpTokenSymbol": "META-MATIC LP",
+            "amount": "2000000",
+            "lockDuration": 180,
+            "unlockTime": "2025-06-23T00:00:00Z",
+            "owner": "0x5555666677778888999900001111222233334444",
+            "chain": "polygon"
+        },
+        "isUnlockable": true,
+        "createdAt": "2024-12-25T00:00:00Z",
+        "updatedAt": "2025-06-23T00:00:00Z",
+        "unlockedAt": "2025-06-23T10:30:00Z",
+        "unlockTxHash": "0xunlock123abc..."
+    },
+    {
+        "id": "lock-004",
+        "state": "active",
+        "config": {
+            "tokenAddress": "0xdddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "tokenSymbol": "FAIR",
+            "lpTokenAddress": "0x4444dddd5555eeee6666ffff7777aaaa8888bbbb",
+            "lpTokenSymbol": "FAIR-ETH LP",
+            "amount": "750000",
+            "lockDuration": 90,
+            "unlockTime": "2026-03-25T00:00:00Z",
+            "owner": "0x7777666655554444333322221111000099998888",
+            "chain": "ethereum"
+        },
+        "isUnlockable": false,
+        "createdAt": "2025-12-25T00:00:00Z",
+        "updatedAt": "2025-12-25T00:00:00Z"
+    },
+    {
+        "id": "lock-005-sol",
+        "state": "active",
+        "config": {
+            "tokenAddress": "SoLToken123456789abcdefghijklmnopqrstuv",
+            "tokenSymbol": "SMEME",
+            "lpTokenAddress": "SoLLP987654321zyxwvutsrqponmlkjihgfedcba",
+            "lpTokenSymbol": "SMEME-SOL LP",
+            "amount": "10000000",
+            "lockDuration": 180,
+            "unlockTime": "2026-06-23T00:00:00Z",
+            "owner": "SoL1234567890abcdefghijklmnopqrstuvwxyz",
+            "chain": "solana"
+        },
+        "isUnlockable": false,
+        "createdAt": "2025-12-25T00:00:00Z",
+        "updatedAt": "2025-12-25T00:00:00Z"
+    },
+    {
+        "id": "lock-006",
+        "state": "draft",
+        "config": {
+            "tokenAddress": "0x0000000000000000000000000000000000000000",
+            "tokenSymbol": "TBD",
+            "lpTokenAddress": "0x0000000000000000000000000000000000000000",
+            "lpTokenSymbol": "TBD-ETH LP",
+            "amount": "0",
+            "lockDuration": 365,
+            "unlockTime": "2027-01-01T00:00:00Z",
+            "owner": "0x0000000000000000000000000000000000000000",
+            "chain": "ethereum"
+        },
+        "isUnlockable": false,
+        "createdAt": "2025-12-25T00:00:00Z",
+        "updatedAt": "2025-12-25T00:00:00Z"
+    }
+]

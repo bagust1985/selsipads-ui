@@ -1,0 +1,180 @@
+[
+  {
+    "id": "presale-001",
+    "state": "live",
+    "config": {
+      "tokenName": "DeFi Token",
+      "tokenSymbol": "DFT",
+      "tokenAddress": "0x1234567890abcdef1234567890abcdef12345678",
+      "totalSupply": "1000000000",
+      "presaleRate": "1000",
+      "softCap": "50",
+      "hardCap": "100",
+      "minContribution": "0.1",
+      "maxContribution": "5",
+      "startTime": "2025-12-20T00:00:00Z",
+      "endTime": "2025-12-30T23:59:59Z",
+      "liquidityPercent": 70,
+      "lockDuration": 365,
+      "chain": "ethereum"
+    },
+    "progress": {
+      "raised": "75.5",
+      "goal": "100",
+      "percentage": 75.5,
+      "contributorsCount": 142
+    },
+    "contributions": [
+      {
+        "address": "0xabcd...1234",
+        "amount": "2.5",
+        "timestamp": "2025-12-25T10:30:00Z",
+        "txHash": "0xabc123def456..."
+      },
+      {
+        "address": "0xefgh...5678",
+        "amount": "1.0",
+        "timestamp": "2025-12-25T11:15:00Z",
+        "txHash": "0xdef789ghi012..."
+      }
+    ],
+    "isClaimable": false,
+    "createdAt": "2025-12-15T00:00:00Z",
+    "updatedAt": "2025-12-25T12:00:00Z"
+  },
+  {
+    "id": "presale-002",
+    "state": "upcoming",
+    "config": {
+      "tokenName": "GameFi Coin",
+      "tokenSymbol": "GFC",
+      "tokenAddress": "0x9876543210fedcba9876543210fedcba98765432",
+      "totalSupply": "500000000",
+      "presaleRate": "2000",
+      "softCap": "30",
+      "hardCap": "60",
+      "minContribution": "0.05",
+      "maxContribution": "3",
+      "startTime": "2025-12-28T00:00:00Z",
+      "endTime": "2026-01-05T23:59:59Z",
+      "liquidityPercent": 80,
+      "lockDuration": 730,
+      "chain": "bsc"
+    },
+    "progress": {
+      "raised": "0",
+      "goal": "60",
+      "percentage": 0,
+      "contributorsCount": 0
+    },
+    "contributions": [],
+    "isClaimable": false,
+    "createdAt": "2025-12-18T00:00:00Z",
+    "updatedAt": "2025-12-18T00:00:00Z"
+  },
+  {
+    "id": "presale-003",
+    "state": "ended",
+    "config": {
+      "tokenName": "Meta Token",
+      "tokenSymbol": "META",
+      "tokenAddress": "0x5555666677778888999900001111222233334444",
+      "totalSupply": "2000000000",
+      "presaleRate": "500",
+      "softCap": "100",
+      "hardCap": "200",
+      "minContribution": "0.5",
+      "maxContribution": "10",
+      "startTime": "2025-12-01T00:00:00Z",
+      "endTime": "2025-12-15T23:59:59Z",
+      "liquidityPercent": 60,
+      "lockDuration": 180,
+      "chain": "polygon"
+    },
+    "progress": {
+      "raised": "200",
+      "goal": "200",
+      "percentage": 100,
+      "contributorsCount": 387
+    },
+    "contributions": [
+      {
+        "address": "0x1111...aaaa",
+        "amount": "5.0",
+        "timestamp": "2025-12-10T14:20:00Z",
+        "txHash": "0x111aaa222bbb..."
+      }
+    ],
+    "isClaimable": true,
+    "claimableAmount": "250000",
+    "createdAt": "2025-11-25T00:00:00Z",
+    "updatedAt": "2025-12-15T23:59:59Z"
+  },
+  {
+    "id": "presale-004",
+    "state": "draft",
+    "config": {
+      "tokenName": "AI Protocol",
+      "tokenSymbol": "AIP",
+      "tokenAddress": "0x0000000000000000000000000000000000000000",
+      "totalSupply": "750000000",
+      "presaleRate": "1500",
+      "softCap": "40",
+      "hardCap": "80",
+      "minContribution": "0.2",
+      "maxContribution": "4",
+      "startTime": "2026-01-10T00:00:00Z",
+      "endTime": "2026-01-20T23:59:59Z",
+      "liquidityPercent": 75,
+      "lockDuration": 540,
+      "chain": "ethereum"
+    },
+    "progress": {
+      "raised": "0",
+      "goal": "80",
+      "percentage": 0,
+      "contributorsCount": 0
+    },
+    "contributions": [],
+    "isClaimable": false,
+    "createdAt": "2025-12-24T00:00:00Z",
+    "updatedAt": "2025-12-24T00:00:00Z"
+  },
+  {
+    "id": "presale-005-sol",
+    "state": "live",
+    "config": {
+      "tokenName": "Solana Meme",
+      "tokenSymbol": "SMEME",
+      "tokenAddress": "SoL1234567890abcdefghijklmnopqrstuvwxyz",
+      "totalSupply": "10000000000",
+      "presaleRate": "5000",
+      "softCap": "500",
+      "hardCap": "1000",
+      "minContribution": "1",
+      "maxContribution": "50",
+      "startTime": "2025-12-23T00:00:00Z",
+      "endTime": "2025-12-27T23:59:59Z",
+      "liquidityPercent": 85,
+      "lockDuration": 90,
+      "chain": "solana"
+    },
+    "progress": {
+      "raised": "650",
+      "goal": "1000",
+      "percentage": 65,
+      "contributorsCount": 89
+    },
+    "contributions": [
+      {
+        "address": "SoL...abc123",
+        "amount": "10",
+        "timestamp": "2025-12-25T08:45:00Z",
+        "txHash": "SoLTx123..."
+      }
+    ],
+    "isClaimable": false,
+    "createdAt": "2025-12-20T00:00:00Z",
+    "updatedAt": "2025-12-25T12:00:00Z"
+  }
+]

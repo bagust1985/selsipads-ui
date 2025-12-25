@@ -1,0 +1,141 @@
+[
+    {
+        "id": "vesting-001",
+        "state": "active",
+        "schedule": {
+            "id": "vesting-001",
+            "beneficiary": "0x1234567890abcdef1234567890abcdef12345678",
+            "tokenAddress": "0xaaaa1111bbbb2222cccc3333dddd4444eeee5555",
+            "tokenSymbol": "DFT",
+            "totalAmount": "1000000",
+            "releasedAmount": "250000",
+            "startTime": "2025-12-01T00:00:00Z",
+            "cliffDuration": 30,
+            "vestingDuration": 365,
+            "releaseInterval": 30,
+            "chain": "ethereum"
+        },
+        "releases": [
+            {
+                "timestamp": "2025-12-31T00:00:00Z",
+                "amount": "250000",
+                "txHash": "0xvest123abc..."
+            }
+        ],
+        "nextReleaseTime": "2026-01-30T00:00:00Z",
+        "nextReleaseAmount": "250000",
+        "createdAt": "2025-12-01T00:00:00Z",
+        "updatedAt": "2025-12-31T00:00:00Z"
+    },
+    {
+        "id": "vesting-002",
+        "state": "active",
+        "schedule": {
+            "id": "vesting-002",
+            "beneficiary": "0x9999888877776666555544443333222211110000",
+            "tokenAddress": "0xbbbb2222cccc3333dddd4444eeee5555ffff6666",
+            "tokenSymbol": "COMM",
+            "totalAmount": "500000",
+            "releasedAmount": "0",
+            "startTime": "2025-12-20T00:00:00Z",
+            "cliffDuration": 60,
+            "vestingDuration": 730,
+            "releaseInterval": 90,
+            "chain": "bsc"
+        },
+        "releases": [],
+        "nextReleaseTime": "2026-02-18T00:00:00Z",
+        "nextReleaseAmount": "62500",
+        "createdAt": "2025-12-20T00:00:00Z",
+        "updatedAt": "2025-12-20T00:00:00Z"
+    },
+    {
+        "id": "vesting-003",
+        "state": "ended",
+        "schedule": {
+            "id": "vesting-003",
+            "beneficiary": "0x5555666677778888999900001111222233334444",
+            "tokenAddress": "0xcccc3333dddd4444eeee5555ffff6666aaaa7777",
+            "tokenSymbol": "META",
+            "totalAmount": "2000000",
+            "releasedAmount": "2000000",
+            "startTime": "2024-12-01T00:00:00Z",
+            "cliffDuration": 90,
+            "vestingDuration": 365,
+            "releaseInterval": 30,
+            "chain": "polygon"
+        },
+        "releases": [
+            {
+                "timestamp": "2025-03-01T00:00:00Z",
+                "amount": "500000",
+                "txHash": "0xvest456def..."
+            },
+            {
+                "timestamp": "2025-04-01T00:00:00Z",
+                "amount": "500000",
+                "txHash": "0xvest789ghi..."
+            },
+            {
+                "timestamp": "2025-05-01T00:00:00Z",
+                "amount": "500000",
+                "txHash": "0xvest012jkl..."
+            },
+            {
+                "timestamp": "2025-06-01T00:00:00Z",
+                "amount": "500000",
+                "txHash": "0xvest345mno..."
+            }
+        ],
+        "createdAt": "2024-12-01T00:00:00Z",
+        "updatedAt": "2025-06-01T00:00:00Z"
+    },
+    {
+        "id": "vesting-004",
+        "state": "draft",
+        "schedule": {
+            "id": "vesting-004",
+            "beneficiary": "0x0000000000000000000000000000000000000000",
+            "tokenAddress": "0x0000000000000000000000000000000000000000",
+            "tokenSymbol": "TBD",
+            "totalAmount": "750000",
+            "releasedAmount": "0",
+            "startTime": "2026-01-15T00:00:00Z",
+            "cliffDuration": 180,
+            "vestingDuration": 1095,
+            "releaseInterval": 90,
+            "chain": "ethereum"
+        },
+        "releases": [],
+        "createdAt": "2025-12-25T00:00:00Z",
+        "updatedAt": "2025-12-25T00:00:00Z"
+    },
+    {
+        "id": "vesting-005-sol",
+        "state": "active",
+        "schedule": {
+            "id": "vesting-005-sol",
+            "beneficiary": "SoL1234567890abcdefghijklmnopqrstuvwxyz",
+            "tokenAddress": "SoLToken123456789abcdefghijklmnopqrstuv",
+            "tokenSymbol": "SMEME",
+            "totalAmount": "5000000",
+            "releasedAmount": "1000000",
+            "startTime": "2025-11-01T00:00:00Z",
+            "cliffDuration": 30,
+            "vestingDuration": 180,
+            "releaseInterval": 30,
+            "chain": "solana"
+        },
+        "releases": [
+            {
+                "timestamp": "2025-12-01T00:00:00Z",
+                "amount": "1000000",
+                "txHash": "SoLVestTx123..."
+            }
+        ],
+        "nextReleaseTime": "2026-01-01T00:00:00Z",
+        "nextReleaseAmount": "1000000",
+        "createdAt": "2025-11-01T00:00:00Z",
+        "updatedAt": "2025-12-01T00:00:00Z"
+    }
+]

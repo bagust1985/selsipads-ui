@@ -1,0 +1,165 @@
+[
+    {
+        "id": "fairlaunch-001",
+        "state": "live",
+        "config": {
+            "tokenName": "Fair Protocol",
+            "tokenSymbol": "FAIR",
+            "tokenAddress": "0xaaaa1111bbbb2222cccc3333dddd4444eeee5555",
+            "totalSupply": "1000000000",
+            "softCap": "100",
+            "maxContribution": "10",
+            "startTime": "2025-12-22T00:00:00Z",
+            "endTime": "2025-12-29T23:59:59Z",
+            "liquidityPercent": 90,
+            "lockDuration": 365,
+            "chain": "ethereum"
+        },
+        "progress": {
+            "raised": "85.3",
+            "goal": "100",
+            "percentage": 85.3,
+            "contributorsCount": 256
+        },
+        "contributions": [
+            {
+                "address": "0x9999...8888",
+                "amount": "5.0",
+                "timestamp": "2025-12-25T09:00:00Z",
+                "txHash": "0x999888777..."
+            },
+            {
+                "address": "0x7777...6666",
+                "amount": "3.5",
+                "timestamp": "2025-12-25T10:30:00Z",
+                "txHash": "0x777666555..."
+            }
+        ],
+        "isClaimable": false,
+        "createdAt": "2025-12-20T00:00:00Z",
+        "updatedAt": "2025-12-25T12:00:00Z"
+    },
+    {
+        "id": "fairlaunch-002",
+        "state": "ended",
+        "config": {
+            "tokenName": "Community Token",
+            "tokenSymbol": "COMM",
+            "tokenAddress": "0xbbbb2222cccc3333dddd4444eeee5555ffff6666",
+            "totalSupply": "500000000",
+            "softCap": "50",
+            "maxContribution": "5",
+            "startTime": "2025-12-10T00:00:00Z",
+            "endTime": "2025-12-20T23:59:59Z",
+            "liquidityPercent": 95,
+            "lockDuration": 730,
+            "chain": "bsc"
+        },
+        "progress": {
+            "raised": "120.5",
+            "goal": "50",
+            "percentage": 241,
+            "contributorsCount": 512
+        },
+        "contributions": [
+            {
+                "address": "0x5555...4444",
+                "amount": "4.0",
+                "timestamp": "2025-12-18T16:20:00Z",
+                "txHash": "0x555444333..."
+            }
+        ],
+        "isClaimable": true,
+        "claimableAmount": "150000",
+        "createdAt": "2025-12-08T00:00:00Z",
+        "updatedAt": "2025-12-20T23:59:59Z"
+    },
+    {
+        "id": "fairlaunch-003",
+        "state": "published",
+        "config": {
+            "tokenName": "Decentralized DAO",
+            "tokenSymbol": "DDAO",
+            "tokenAddress": "0xcccc3333dddd4444eeee5555ffff6666aaaa7777",
+            "totalSupply": "2000000000",
+            "softCap": "200",
+            "maxContribution": "20",
+            "startTime": "2025-12-30T00:00:00Z",
+            "endTime": "2026-01-10T23:59:59Z",
+            "liquidityPercent": 85,
+            "lockDuration": 540,
+            "chain": "polygon"
+        },
+        "progress": {
+            "raised": "0",
+            "goal": "200",
+            "percentage": 0,
+            "contributorsCount": 0
+        },
+        "contributions": [],
+        "isClaimable": false,
+        "createdAt": "2025-12-22T00:00:00Z",
+        "updatedAt": "2025-12-22T00:00:00Z"
+    },
+    {
+        "id": "fairlaunch-004",
+        "state": "configuring",
+        "config": {
+            "tokenName": "Open Network",
+            "tokenSymbol": "OPEN",
+            "tokenAddress": "0x0000000000000000000000000000000000000000",
+            "totalSupply": "3000000000",
+            "softCap": "150",
+            "maxContribution": "15",
+            "startTime": "2026-01-15T00:00:00Z",
+            "endTime": "2026-01-25T23:59:59Z",
+            "liquidityPercent": 80,
+            "lockDuration": 365,
+            "chain": "ethereum"
+        },
+        "progress": {
+            "raised": "0",
+            "goal": "150",
+            "percentage": 0,
+            "contributorsCount": 0
+        },
+        "contributions": [],
+        "isClaimable": false,
+        "createdAt": "2025-12-25T00:00:00Z",
+        "updatedAt": "2025-12-25T00:00:00Z"
+    },
+    {
+        "id": "fairlaunch-005-sol",
+        "state": "live",
+        "config": {
+            "tokenName": "Solana Fair",
+            "tokenSymbol": "SFAIR",
+            "tokenAddress": "SoLFair1234567890abcdefghijklmnopqrstuvw",
+            "totalSupply": "5000000000",
+            "softCap": "1000",
+            "maxContribution": "100",
+            "startTime": "2025-12-24T00:00:00Z",
+            "endTime": "2025-12-31T23:59:59Z",
+            "liquidityPercent": 92,
+            "lockDuration": 180,
+            "chain": "solana"
+        },
+        "progress": {
+            "raised": "450",
+            "goal": "1000",
+            "percentage": 45,
+            "contributorsCount": 178
+        },
+        "contributions": [
+            {
+                "address": "SoL...xyz789",
+                "amount": "25",
+                "timestamp": "2025-12-25T11:00:00Z",
+                "txHash": "SoLTx789..."
+            }
+        ],
+        "isClaimable": false,
+        "createdAt": "2025-12-23T00:00:00Z",
+        "updatedAt": "2025-12-25T12:00:00Z"
+    }
+]
