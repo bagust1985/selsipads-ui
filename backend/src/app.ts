@@ -6,11 +6,18 @@ import profileRoutes from './modules/profile/profile.routes';
 import referralRoutes from './modules/referral/referral.routes';
 import xpRoutes from './modules/xp/xp.routes';
 import rewardsRoutes from './modules/rewards/rewards.routes';
+import alphaRoutes from './modules/social/alpha.routes';
+import socialRoutes from './modules/social/social.routes';
+import presaleRoutes from './modules/presale/presale.routes';
+import adminRoutes from './modules/admin/admin.routes';
 
 // STEP 7A — AUTH + PROFILE ONLY
 // STEP 7B — REFERRAL ONLY
 // STEP 7C — XP BACKEND ONLY
 // STEP 7D — REWARD PREVIEW ONLY
+// SOCIAL-FI LITE
+// PRESALE V0
+// ADMIN API V0
 const app = express();
 
 // Middleware
@@ -27,6 +34,10 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/referral', referralRoutes);
 app.use('/api/xp', xpRoutes);
 app.use('/api/rewards', rewardsRoutes);
+app.use('/api/alpha', alphaRoutes);
+app.use('/api/social', socialRoutes);
+app.use('/api/presale', presaleRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Health check
 app.get('/health', (req: Request, res: Response) => {

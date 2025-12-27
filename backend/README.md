@@ -29,6 +29,29 @@ Backend implementation for wallet-based authentication, profile, referral, XP, a
 ### Rewards (Preview Only)
 - `GET /api/rewards/preview` - Get reward preview data for UI (requires session)
 
+### Social-Fi Lite
+
+**Alpha Feed**
+- `GET /api/alpha/feed?type=all&cursor=&limit=20` - Get alpha posts (public)
+- `GET /api/alpha/tag/:symbol?cursor=&limit=20` - Filter by cashtag (public)
+
+**Alpha Posts**
+- `POST /api/alpha` - Create post (auth required)
+- `POST /api/alpha/:postId/react` - React to post (auth required)
+- `DELETE /api/alpha/:postId/react` - Remove reaction (auth required)
+
+**Comments**
+- `GET /api/alpha/:postId/comments` - Get comments (public)
+- `POST /api/alpha/:postId/comments` - Add comment (auth required)
+
+**Follow System**
+- `POST /api/social/follow/:userId` - Follow user (auth required)
+- `DELETE /api/social/follow/:userId` - Unfollow user (auth required)
+
+**Profile Extensions**
+- `GET /api/profile/:userId` - Get profile with social stats (public)
+- `GET /api/profile/:userId/alpha` - Get user's alpha posts (public)
+
 ## Setup
 
 ```bash

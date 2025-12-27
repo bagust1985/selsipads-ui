@@ -31,21 +31,30 @@ export default function HomePage() {
                     </div>
 
                     {/* Features Grid */}
-                    <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="mt-20 grid grid-cols-1 md:grid-cols-4 gap-8">
                         <FeatureCard
                             icon="🚀"
                             title="Token Presales"
                             description="Launch your token presale with customizable parameters and automatic liquidity locking"
+                            href="/presale"
                         />
                         <FeatureCard
                             icon="⚡"
                             title="Fairlaunch"
                             description="Fair distribution mechanism ensuring equal opportunity for all participants"
+                            href="/presale"
                         />
                         <FeatureCard
                             icon="🔒"
                             title="Liquidity Lock"
                             description="Secure liquidity locking with customizable duration and unlock schedules"
+                            href="/presale"
+                        />
+                        <FeatureCard
+                            icon="💬"
+                            title="Alpha Feed"
+                            description="Share and discover alpha from the community with real-time insights"
+                            href="/alpha"
                         />
                     </div>
 
@@ -62,14 +71,24 @@ export default function HomePage() {
     );
 }
 
-function FeatureCard({ icon, title, description }: { icon: string; title: string; description: string }) {
-    return (
+function FeatureCard({ icon, title, description, href }: { icon: string; title: string; description: string; href?: string }) {
+    const content = (
         <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
             <div className="text-4xl mb-4">{icon}</div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
             <p className="text-gray-600">{description}</p>
         </div>
     );
+
+    if (href) {
+        return (
+            <Link href={href} className="block">
+                {content}
+            </Link>
+        );
+    }
+
+    return content;
 }
 
 function StatCard({ label, value }: { label: string; value: string }) {
