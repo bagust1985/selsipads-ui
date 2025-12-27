@@ -3,25 +3,23 @@
  * UI ONLY — LAYOUT
  * 
  * Static navigation bar for public pages
- * NO auth logic, NO permission checks
+ * STEP 7E.5 — UI AUTH INTEGRATION ONLY
  */
 
 'use client';
 
-import React from 'react';
-import { Button, Badge } from '../components';
+import { useState } from 'react';
+import { Button, Badge, ConnectWalletButton, WalletBadge, WalletSelectModal } from '../components';
+import { useAuth } from '../states/auth.state';
 
 export interface NavbarProps {
     variant?: 'public' | 'dashboard';
 }
 
-/**
- * Navbar Component
- * Static navigation only, no auth logic
- */
 export function Navbar({ variant = 'public' }: NavbarProps) {
-    // UI ONLY — LAYOUT
-    // Static navigation items (no auth checks)
+    const [isWalletModalOpen, setIsWalletModalOpen] = useState(false);
+    const { authState, logout } = useAuth();
+
     const publicNavItems = [
         { label: 'Home', href: '/' },
         { label: 'Presale', href: '/presale' },
@@ -37,6 +35,18 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
     ];
 
     const navItems = variant === 'dashboard' ? dashboardNavItems : publicNavItems;
+
+    const handleConnectWallet = () => {
+        setIsWalletModalOpen(true);
+    };
+
+    const handleDisconnect = async () => {
+        try {
+            await logout();
+        } catch (error) {
+            console.error('STEP 7E.5 — UI AUTH INTEGRATION ONLY: Logout failed:', error);
+        }
+    };
 
     return (
         <nav className="bg-white border-b border-gray-200 sticky top-0 z-40">
@@ -70,14 +80,21 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
 
                     {/* Actions */}
                     <div className="flex items-center space-x-4">
-                        {/* UI ONLY — LAYOUT: Static wallet button (no auth) */}
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => console.log('Connect wallet (placeholder)')}
-                        >
-                            Connect Wallet
-                        </Button>
+                        {authState.status === 'guest' ? (
+                            <ConnectWalletButton
+                                sessionState={authState.status}
+                                onClick={handleConnectWallet}
+                                variant="outline"
+                                size="sm"
+                            />
+                        ) : (
+                            <WalletBadge
+                                walletAddress={authState.user?.wallet?.address || '0x1234567890123456789012345678901234567890'}
+                                walletType={authState.user?.wallet?.type === 'evm' ? 'evm' : 'solana'}
+                                sessionState={authState.status}
+                                onClick={handleDisconnect}
+                            />
+                        )}
 
                         {variant === 'public' && (
                             <Button
@@ -89,6 +106,11 @@ export function Navbar({ variant = 'public' }: NavbarProps) {
                             </Button>
                         )}
                     </div>
+
+                    <WalletSelectModal
+                        isOpen={isWalletModalOpen}
+                        onClose={() => setIsWalletModalOpen(false)}
+                    />
 
                     {/* Mobile Menu Button */}
                     <button

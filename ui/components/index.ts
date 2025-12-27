@@ -25,6 +25,9 @@ export * from './StatusBadge';
 export * from './ActionButton';
 export * from './CountdownTimer';
 
+// Wallet Components
+export * from './wallet';
+
 // Overlays
 export * from './ErrorOverlay';
 export * from './LoadingOverlay';

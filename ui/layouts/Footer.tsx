@@ -93,7 +93,7 @@ export function Footer() {
                         <h4 className="text-white font-semibold mb-4">Community</h4>
                         <ul className="space-y-2">
                             {footerLinks.social.map((link) => (
-                                <li key={link.href}>
+                                <li key={link.label}>
                                     <button
                                         onClick={() => console.log('Open:', link.label)}
                                         className="text-sm hover:text-white transition-colors"
