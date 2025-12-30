@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import path from 'path';
 import authRoutes from './modules/auth/auth.routes';
 import profileRoutes from './modules/profile/profile.routes';
 import referralRoutes from './modules/referral/referral.routes';
@@ -10,6 +11,7 @@ import alphaRoutes from './modules/social/alpha.routes';
 import socialRoutes from './modules/social/social.routes';
 import presaleRoutes from './modules/presale/presale.routes';
 import adminRoutes from './modules/admin/admin.routes';
+import kycRoutes from './modules/kyc/kyc.routes';
 
 // STEP 7A — AUTH + PROFILE ONLY
 // STEP 7B — REFERRAL ONLY
@@ -18,6 +20,7 @@ import adminRoutes from './modules/admin/admin.routes';
 // SOCIAL-FI LITE
 // PRESALE V0
 // ADMIN API V0
+// KYC ENDPOINTS V0
 const app = express();
 
 // Middleware
@@ -27,6 +30,9 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(cookieParser());
+
+// Serve static files (uploaded documents)
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -38,6 +44,7 @@ app.use('/api/alpha', alphaRoutes);
 app.use('/api/social', socialRoutes);
 app.use('/api/presale', presaleRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/kyc', kycRoutes);
 
 // Health check
 app.get('/health', (req: Request, res: Response) => {

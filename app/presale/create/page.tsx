@@ -1,10 +1,10 @@
-import { PublicLayout } from "@/ui/layouts";
-import { PresaleCreatePage } from "@/ui/pages/presale";
+// PRESALE CREATE PAGE
+// Entry point for presale wizard
 
-export default function PresaleCreateRoute() {
-    return (
-        <PublicLayout>
-            <PresaleCreatePage />
-        </PublicLayout>
-    );
+'use client';
+
+import { PresaleWizard } from '@/ui/pages/presale/components/PresaleWizard';
+
+export default function PresaleCreatePage() {
+    return <PresaleWizard />;
 }

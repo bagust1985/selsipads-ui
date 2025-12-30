@@ -61,3 +61,61 @@ export interface BrowsePresalesQuery {
     limit?: number;
     offset?: number;
 }
+
+// KYC SUBMISSION TYPES
+
+export interface KYCSubmissionRequest {
+    fullName: string;
+    address: string;
+    whatsapp: string;
+    email: string;
+    telegram?: string;
+    idDocumentUrl: string;
+    selfieUrl?: string;
+}
+
+export interface KYCSubmissionResponse {
+    kycId: string;
+    status: string;
+}
+
+// PRESALE CREATION WITH KYC
+
+export interface PresaleCreateWithKYCRequest {
+    // Token config
+    tokenAddress: string;
+    tokenName?: string;
+    tokenSymbol?: string;
+    totalSupply?: string;
+    presaleRate?: string;
+
+    // Presale config
+    title?: string;
+    description?: string;
+    tokensForSale?: string;
+    softCap?: string;
+    hardCap?: string;
+    minBuy?: string;
+    maxBuy?: string;
+    startTime?: string;
+    endTime?: string;
+
+    // Liquidity
+    liquidityPercent?: number;
+    lockDuration?: number;
+
+    // Chain
+    chain: 'EVM' | 'SOLANA';
+
+    // Social media
+    socialMedia?: {
+        telegram?: string;
+        discord?: string;
+        twitter?: string;
+        website?: string;
+    };
+
+    // KYC
+    kycId: string;
+}
+

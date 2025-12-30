@@ -126,7 +126,7 @@ export function PresaleCreatePage() {
                     </Button>
                     {currentStepIndex === steps.length - 1 ? (
                         <Button variant="primary" isDisabled>
-                            Publish Presale (Placeholder)
+                            Submit Presale for Review
                         </Button>
                     ) : (
                         <Button variant="primary" onClick={handleNext}>
@@ -345,18 +345,180 @@ function ValidateStep({ formData }: { formData: Partial<PresaleConfig> }) {
 
 /**
  * Publish Step Component
- * UI ONLY — MOCK (VISUAL ONLY)
+ * KYC & Developer Information Form
  */
 function PublishStep({ formData }: { formData: Partial<PresaleConfig> }) {
-    return (
-        <div className="space-y-6">
-            <h2 className="text-xl font-semibold mb-4">Ready to Publish</h2>
-            <p className="text-gray-600 mb-6">
-                Visual confirmation step (UI ONLY — MOCK)
-            </p>
+    const [kycData, setKycData] = useState({
+        // Developer Info
+        fullName: '',
+        address: '',
+        whatsapp: '',
+        email: '',
+        telegram: '',
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-                <h3 className="font-semibold text-blue-900 mb-2">Configuration Summary</h3>
+        // Project Social Media
+        projectTelegram: '',
+        projectDiscord: '',
+        projectTwitter: '',
+        projectWebsite: '',
+
+        // Documents
+        idDocument: null as File | null,
+        selfie: null as File | null,
+    });
+
+    return (
+        <div className="space-y-8">
+            <div>
+                <h2 className="text-2xl font-bold mb-2">Developer Information & KYC</h2>
+                <p className="text-gray-600">
+                    Complete your profile and upload required documents before submitting presale for review
+                </p>
+            </div>
+
+            {/* Developer Information */}
+            <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-gray-900">Developer Information</h3>
+
+                <Input
+                    label="Full Name *"
+                    placeholder="Enter your full name"
+                    value={kycData.fullName}
+                    onChange={(e) => setKycData({ ...kycData, fullName: e.target.value })}
+                    required
+                />
+
+                <Input
+                    label="Address *"
+                    placeholder="Enter your complete address"
+                    value={kycData.address}
+                    onChange={(e) => setKycData({ ...kycData, address: e.target.value })}
+                    required
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Input
+                        label="WhatsApp *"
+                        placeholder="+62 812 3456 7890"
+                        value={kycData.whatsapp}
+                        onChange={(e) => setKycData({ ...kycData, whatsapp: e.target.value })}
+                        required
+                    />
+                    <Input
+                        label="Email *"
+                        type="email"
+                        placeholder="your@email.com"
+                        value={kycData.email}
+                        onChange={(e) => setKycData({ ...kycData, email: e.target.value })}
+                        required
+                    />
+                </div>
+
+                <Input
+                    label="Telegram Username"
+                    placeholder="@yourusername"
+                    value={kycData.telegram}
+                    onChange={(e) => setKycData({ ...kycData, telegram: e.target.value })}
+                />
+            </div>
+
+            {/* Project Social Media */}
+            <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-gray-900">Project Social Media</h3>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Input
+                        label="Telegram Group/Channel"
+                        placeholder="https://t.me/yourproject"
+                        value={kycData.projectTelegram}
+                        onChange={(e) => setKycData({ ...kycData, projectTelegram: e.target.value })}
+                    />
+                    <Input
+                        label="Discord Server"
+                        placeholder="https://discord.gg/yourproject"
+                        value={kycData.projectDiscord}
+                        onChange={(e) => setKycData({ ...kycData, projectDiscord: e.target.value })}
+                    />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Input
+                        label="Twitter/X"
+                        placeholder="https://twitter.com/yourproject"
+                        value={kycData.projectTwitter}
+                        onChange={(e) => setKycData({ ...kycData, projectTwitter: e.target.value })}
+                    />
+                    <Input
+                        label="Official Website"
+                        placeholder="https://yourproject.com"
+                        value={kycData.projectWebsite}
+                        onChange={(e) => setKycData({ ...kycData, projectWebsite: e.target.value })}
+                    />
+                </div>
+            </div>
+
+            {/* Document Upload */}
+            <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-gray-900">Identity Verification</h3>
+
+                <div className="space-y-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            ID Document (KTP/Passport) *
+                        </label>
+                        <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors cursor-pointer">
+                            <input
+                                type="file"
+                                accept="image/*,.pdf"
+                                onChange={(e) => setKycData({ ...kycData, idDocument: e.target.files?.[0] || null })}
+                                className="hidden"
+                                id="id-document"
+                            />
+                            <label htmlFor="id-document" className="cursor-pointer">
+                                <div className="text-gray-600">
+                                    <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <p className="mt-2 text-sm">
+                                        {kycData.idDocument ? kycData.idDocument.name : 'Click to upload KTP or Passport'}
+                                    </p>
+                                    <p className="text-xs text-gray-500 mt-1">PNG, JPG, PDF up to 10MB</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Selfie with ID (Optional)
+                        </label>
+                        <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors cursor-pointer">
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) => setKycData({ ...kycData, selfie: e.target.files?.[0] || null })}
+                                className="hidden"
+                                id="selfie"
+                            />
+                            <label htmlFor="selfie" className="cursor-pointer">
+                                <div className="text-gray-600">
+                                    <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                    <p className="mt-2 text-sm">
+                                        {kycData.selfie ? kycData.selfie.name : 'Click to upload selfie with your ID'}
+                                    </p>
+                                    <p className="text-xs text-gray-500 mt-1">PNG, JPG up to 10MB</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Configuration Summary */}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h3 className="font-semibold text-blue-900 mb-2">Presale Configuration Summary</h3>
                 <ul className="list-disc list-inside text-sm text-blue-800 space-y-1">
                     <li>Chain: {formData.chain?.toUpperCase() || 'N/A'}</li>
                     <li>Start: {formData.startTime ? new Date(formData.startTime).toLocaleString() : 'N/A'}</li>
@@ -365,12 +527,15 @@ function PublishStep({ formData }: { formData: Partial<PresaleConfig> }) {
                 </ul>
             </div>
 
+            {/* Important Notice */}
             <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                <h3 className="font-semibold text-yellow-900 mb-2">⚠️ UI ONLY — MOCK</h3>
-                <p className="text-sm text-yellow-800">
-                    This is a visual demonstration only. The "Publish Presale" button is disabled as
-                    no backend or blockchain integration is implemented.
-                </p>
+                <h3 className="font-semibold text-yellow-900 mb-2">📋 Important Information</h3>
+                <ul className="text-sm text-yellow-800 space-y-1 list-disc list-inside">
+                    <li>Your presale will be submitted for admin review</li>
+                    <li>Admin will verify your KYC documents and presale configuration</li>
+                    <li>Only admin can deploy/publish presale after approval</li>
+                    <li>You will be notified once your presale is approved</li>
+                </ul>
             </div>
         </div>
     );

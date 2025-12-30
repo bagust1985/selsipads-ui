@@ -26,6 +26,17 @@ router.post('/:id/submit', requireSession, (req, res) =>
 );
 
 // ==========================================
+// FILE UPLOAD ENDPOINT (AUTH REQUIRED)
+// ==========================================
+
+// Upload KYC document (kept for backward compatibility)
+import { uploadSingle } from '../../middlewares/upload.middleware';
+
+router.post('/kyc/upload', requireSession, uploadSingle, (req, res) =>
+    presaleController.uploadKYCDocument(req, res)
+);
+
+// ==========================================
 // PUBLIC ENDPOINTS
 // ==========================================
 

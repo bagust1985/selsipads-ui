@@ -146,6 +146,29 @@ export class PresaleController {
             res.status(400).json({ error: error.message });
         }
     }
+
+    // ==========================================
+    // FILE UPLOAD ENDPOINT
+    // ==========================================
+
+    async uploadKYCDocument(req: AuthRequest, res: Response) {
+        try {
+            if (!req.user) {
+                return res.status(401).json({ error: 'Unauthorized' });
+            }
+
+            if (!req.file) {
+                return res.status(400).json({ error: 'No file uploaded' });
+            }
+
+            // Return file URL (relative path)
+            const fileUrl = `/uploads/kyc/${req.file.filename}`;
+
+            res.json({ fileUrl });
+        } catch (error: any) {
+            res.status(500).json({ error: error.message });
+        }
+    }
 }
 
 export const presaleController = new PresaleController();

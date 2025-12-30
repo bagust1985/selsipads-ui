@@ -45,6 +45,8 @@ export class PresaleService {
                 process.env.EVM_RPC_URL || 'https://eth.llamarpc.com'
             );
 
+            console.log(`[PRESALE] Fetching EVM token metadata for: ${tokenAddress}`);
+
             const contract = new ethers.Contract(tokenAddress, ERC20_ABI, provider);
 
             const [name, symbol, decimals, totalSupply] = await Promise.all([
@@ -54,14 +56,17 @@ export class PresaleService {
                 contract.totalSupply(),
             ]);
 
+            console.log(`[PRESALE] Token metadata fetched: ${symbol} (${name})`);
+
             return {
                 name,
                 symbol,
                 decimals: Number(decimals),
                 totalSupply: totalSupply.toString(),
             };
-        } catch (error) {
-            throw new Error('Failed to fetch EVM token metadata');
+        } catch (error: any) {
+            console.error('[PRESALE] Failed to fetch EVM token metadata:', error.message);
+            throw new Error(`Failed to fetch EVM token metadata: ${error.message}`);
         }
     }
 
@@ -399,4 +404,111 @@ export class PresaleService {
             updatedAt: presale.updatedAt.toISOString(),
         };
     }
+
+    // ==========================================
+    // KYC SUBMISSION
+    // ==========================================
+
+    async submitKYC(
+        userId: string,
+        data: import('./presale.types').KYCSubmissionRequest
+    ): Promise<{ kycId: string; status: string }> {
+        // Check if KYC already exists
+        const existingKYC = await prisma.developerKYC.findUnique({
+            where: { userId },
+        });
+
+        if (existingKYC) {
+            // Update existing KYC
+            const updated = await prisma.developerKYC.update({
+                where: { userId },
+                data: {
+                    fullName: data.fullName,
+                    nationality: data.address, // Using address field as nationality for now
+                    idDocUrl: data.idDocumentUrl,
+                    selfieUrl: data.selfieUrl,
+                    status: 'under_review',
+                    submittedAt: new Date(),
+                },
+            });
+
+            console.log(`[KYC] Updated KYC: ${updated.id} for user ${userId}`);
+
+            return { kycId: updated.id, status: updated.status };
+        } else {
+            // Create new KYC
+            const kyc = await prisma.developerKYC.create({
+                data: {
+                    userId,
+                    fullName: data.fullName,
+                    nationality: data.address,
+                    idDocUrl: data.idDocumentUrl,
+                    selfieUrl: data.selfieUrl,
+                    status: 'under_review',
+                    submittedAt: new Date(),
+                },
+            });
+
+            console.log(`[KYC] Created KYC: ${kyc.id} for user ${userId}`);
+
+            return { kycId: kyc.id, status: kyc.status };
+        }
+    }
+
+    // ==========================================
+    // CREATE PRESALE WITH KYC
+    // ==========================================
+
+    async createPresaleWithKYC(
+        userId: string,
+        data: import('./presale.types').PresaleCreateWithKYCRequest
+    ): Promise<{ presaleId: string; status: string }> {
+        // Verify KYC exists and is approved
+        const kyc = await prisma.developerKYC.findUnique({
+            where: { id: data.kycId },
+        });
+
+        if (!kyc || kyc.userId !== userId) {
+            throw new Error('Invalid KYC');
+        }
+
+        if (kyc.status !== 'approved') {
+            throw new Error('KYC must be approved before creating presale');
+        }
+
+        // Fetch token metadata
+        const tokenMetadata = await this.fetchTokenMetadata(
+            data.chain,
+            data.tokenAddress
+        );
+
+        // Create presale
+        const presale = await prisma.presale.create({
+            data: {
+                ownerId: userId,
+                title: data.title || `${tokenMetadata.symbol} Presale`,
+                description: data.description,
+                status: 'submitted', // Directly to submitted since KYC is approved
+                chain: data.chain,
+                tokenAddress: data.tokenAddress,
+                tokenName: data.tokenName || tokenMetadata.name,
+                tokenSymbol: data.tokenSymbol || tokenMetadata.symbol,
+                tokenDecimals: tokenMetadata.decimals,
+                tokenTotalSupply: data.totalSupply || tokenMetadata.totalSupply,
+                tokensForSale: data.tokensForSale,
+                softCap: data.softCap,
+                hardCap: data.hardCap,
+                minBuy: data.minBuy,
+                maxBuy: data.maxBuy,
+                startTime: data.startTime ? new Date(data.startTime) : undefined,
+                endTime: data.endTime ? new Date(data.endTime) : undefined,
+                lockDuration: data.lockDuration,
+            },
+        });
+
+        console.log(`[PRESALE] Created with KYC: ${presale.id} by ${userId}`);
+
+        return { presaleId: presale.id, status: presale.status };
+    }
 }
+
